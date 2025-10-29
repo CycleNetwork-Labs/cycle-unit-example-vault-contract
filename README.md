@@ -120,6 +120,7 @@ const MAINNET_CYCLEASSET_ETHEREUM =
 async function main() {
   const userPrivateKey = "YOUR_PRIVATE_KEY";
   const ethereumUSDTDecimals = 6;
+  const arbUSDTDecimals = 6;
   const arbUSDTAddress = "0xFd086bC7CD5C481DCC9C85ebE478A1C0b69FCbb9";
   const arbVault = "0x3AA9Fbca94eD5E7c137fE3FfAa5919FE378855a3";
 
@@ -133,8 +134,10 @@ async function main() {
   // Format amount - this step is mandatory
   const depositAmount = await cycleAsset.formatAmount(
     MAINNET_TOKEN_ID_USDT,
-    ethers.parseUnits("100", ethereumUSDTDecimals)
+    ethers.parseUnits("100", arbUSDTDecimals)
   );
+  
+  const bridgeAmount = ethers.parseUnits(ethers.formatUnits(depositAmount, arbUSDTDecimals), ethereumUSDTDecimals);
 
   // Encode call data
   const depositUSDTCallData = iface.encodeFunctionData("deposit", [
@@ -158,7 +161,7 @@ async function main() {
     MAINNET_NETWORK_ID_ARB,
     arbVault,
     MAINNET_TOKEN_ID_USDT,
-    depositAmount,
+    bridgeAmount,
     depositUSDTCallData,
     fee.totalFee,
     { value: fee.totalFee }
