@@ -1,0 +1,19 @@
+{
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^17.2.3",
+    "hardhat": "^2.22.9",
+    "prettier": "^3.3.3",
+    "prettier-plugin-solidity": "^1.4.1"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.0.2",
+    "@openzeppelin/contracts-upgradeable": "^5.0.2"
+  },
+  "scripts": {
+    "test": "hardhat test",
+    "build": "hardhat compile",
+    "format": "prettier --write --plugin=prettier-plugin-solidity 'contracts/**/*.sol'",
+    "deployVault:cycle": "hardhat ignition deploy ./ignition/modules/Vault.ts --parameters ./ignition/parameters.json --network cycle"
+  }
+}
